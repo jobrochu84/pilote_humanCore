@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F1115" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HumanCore" />
+  <meta name="description" content="Documentez la fabrication de votre création — Fabrication documentée, Pilote HumanCore (Bêta Privée — Cohorte Fondatrice)." />
+  <title>HumanCore — Pilote Fabrication Documentée</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar" role="banner">
+      <button type="button" class="brand-btn" id="brand-home-btn" aria-label="HumanCore">
+        <span class="brand-seal" id="header-seal-slot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">HumanCore</span>
+          <span class="brand-sub" data-i18n="header_pilot">PILOTE</span>
+        </span>
+      </button>
+
+      <div class="top-actions">
+        <button type="button" class="icon-pill" id="theme-toggle-btn" aria-label="Basculer le thème" title="Thème">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="lang-toggle" id="lang-toggle-btn" aria-label="Changer de langue">
+          <span class="lang-opt" data-lang-opt="fr">FR</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic Main Viewport -->
+    <main class="main-content" id="main-view" role="main"></main>
+
+    <!-- Subtle Founding Cohort Footer -->
+    <footer class="app-footer" role="contentinfo">
+      <div class="footer-rule" aria-hidden="true"></div>
+      <p class="footer-label" data-i18n="footer_cohort">Bêta Privée — Cohorte Fondatrice</p>
+    </footer>
+
+    <!-- Bottom Mobile Navigation (4 tabs: Home, Document, Privacy, About) -->
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button type="button" class="nav-item" data-nav="home" id="nav-home">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
+        </svg>
+        <span data-i18n="nav_home">Accueil</span>
+      </button>
+
+      <button type="button" class="nav-item nav-item-primary" data-nav="create" id="nav-create">
+        <span class="nav-plus-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+        </span>
+        <span data-i18n="nav_certify">Documenter</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="privacy" id="nav-privacy">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span data-i18n="nav_privacy">Vie privée</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="about" id="nav-about">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span data-i18n="nav_about">À propos</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="lightbox" id="photo-lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+    <img id="lightbox-img" alt="" />
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast" hidden></div>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script src="./export.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

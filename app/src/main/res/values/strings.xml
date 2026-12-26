@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">HumanCore</string>
+    <string name="camera_required_for_steps">La caméra est requise pour photographier les étapes de fabrication.</string>
+</resources>
